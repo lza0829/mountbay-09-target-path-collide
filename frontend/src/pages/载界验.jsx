@@ -19,7 +19,14 @@ export default function 载界验() {
             <div className="格"><span className="静">名空间</span><b>{v.名空间数}</b></div>
             <div className="格"><span className="静">已挂</span><b>{v.已挂数}</b></div>
             <div className="格"><span className="静">忙点</span><b>{v.忙点数}</b></div>
+            <div className="格"><span className="静">冲突审计</span><b>{v.冲突审计数}</b></div>
           </div>
+          {v.issues?.length > 0 && (
+            <div className="牌">
+              <h3>核证问题</h3>
+              <ul>{v.issues.map((s, i) => <li key={i} className="bad">{s}</li>)}</ul>
+            </div>
+          )}
         </>
       )}
     </div>
